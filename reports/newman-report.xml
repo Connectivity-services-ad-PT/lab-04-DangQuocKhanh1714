@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="Core Business API Tests" tests="11" time="0.248">
+  <testsuite name="01_Functional / Health Check" id="195e3260-931d-4d7d-9e55-c44d3e0a4733" timestamp="2026-06-03T03:36:09.958Z" tests="0" failures="0" errors="0" time="0.093"/>
+  <testsuite name="01_Functional / Check Access - Valid Card (ALLOW)" id="2dbb9eac-75d0-40ec-aa92-bfcfbdb8facb" timestamp="2026-06-03T03:36:09.958Z" tests="0" failures="0" errors="0" time="0.028"/>
+  <testsuite name="01_Functional / Get Policy By ID" id="98c324d4-50b5-406c-a4c6-106ff0381b83" timestamp="2026-06-03T03:36:09.958Z" tests="0" failures="0" errors="0" time="0.011"/>
+  <testsuite name="01_Functional / Get Decision By ID" id="2b79fdf1-ae7b-45eb-99ac-200210246aec" timestamp="2026-06-03T03:36:09.958Z" tests="0" failures="0" errors="0" time="0.018"/>
+  <testsuite name="02_Auth / Missing Token - Should return 401" id="2d50a5b9-5325-4afa-a02b-9f0c939157ab" timestamp="2026-06-03T03:36:09.958Z" tests="0" failures="0" errors="0" time="0.010"/>
+  <testsuite name="02_Auth / Invalid Token - Should return 401" id="490e0eaf-d174-420c-b182-3e8bb50246ca" timestamp="2026-06-03T03:36:09.958Z" tests="0" failures="0" errors="0" time="0.010"/>
+  <testsuite name="03_Negative / Missing cardId - Should return 400" id="e0d12fba-82e7-4144-bd2f-1a6149e75773" timestamp="2026-06-03T03:36:09.958Z" tests="0" failures="0" errors="0" time="0.012"/>
+  <testsuite name="03_Negative / Invalid cardId format - Should return 422" id="1f7c7cba-3299-42ec-b84b-9c8337401211" timestamp="2026-06-03T03:36:09.958Z" tests="0" failures="0" errors="0" time="0.009"/>
+  <testsuite name="03_Negative / Policy Not Found - Should return 404" id="0b05aecc-0812-4617-9e87-df252e6d4200" timestamp="2026-06-03T03:36:09.958Z" tests="0" failures="0" errors="0" time="0.012"/>
+  <testsuite name="04_Boundary_Reliability / Long cardId - Test boundary" id="2e418198-8f13-48af-8356-0e862be147cc" timestamp="2026-06-03T03:36:09.958Z" tests="0" failures="0" errors="0" time="0.022"/>
+  <testsuite name="05_Consumer_side_Smoke / Call AI Vision Mock - Smoke Test" id="ad85917e-d0e0-432c-9399-06d4e1aa1bfd" timestamp="2026-06-03T03:36:09.958Z" tests="0" failures="0" errors="0" time="0.023"/>
+</testsuites>

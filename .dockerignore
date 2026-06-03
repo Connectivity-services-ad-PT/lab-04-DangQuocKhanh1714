@@ -1,0 +1,12 @@
+node_modules/
+reports/
+.env
+.git/
+.gitignore
+*.log
+.DS_Store
+*.md
+!README.md
+postman/collections/
+postman/environments/
+.github/

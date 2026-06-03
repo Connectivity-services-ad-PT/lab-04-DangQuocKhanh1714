@@ -1,0 +1,283 @@
+openapi: 3.1.0
+info:
+  title: Smart Campus — Core Business API
+  version: 1.0.0
+  description: API cung cấp bởi Core Business cho Access Gate kiểm tra quyền ra/vào
+servers:
+  - url: http://localhost:4010
+    description: Prism mock server
+
+paths:
+  /access/check:
+    post:
+      operationId: checkAccess
+      summary: Kiểm tra quyền ra/vào realtime
+      description: Access Gate gọi API này trước khi quyết định mở cổng.
+      tags:
+        - Access Control
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AccessCheckRequest'
+      responses:
+        '200':
+          description: Quyết định thành công
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccessCheckResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/UnprocessableContent'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /policies/access/{policyId}:
+    get:
+      operationId: getPolicyById
+      summary: Lấy chi tiết policy
+      parameters:
+        - name: policyId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Chi tiết policy
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Policy'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /decisions/{decisionId}:
+    get:
+      operationId: getDecisionById
+      summary: Tra cứu quyết định đã xử lý
+      parameters:
+        - name: decisionId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Chi tiết quyết định
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DecisionHistory'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /health:
+    get:
+      operationId: healthCheck
+      summary: Kiểm tra sức khỏe service
+      security: []
+      responses:
+        '200':
+          description: Service đang hoạt động
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: healthy
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    AccessCheckRequest:
+      type: object
+      required:
+        - cardId
+        - gateId
+        - timestamp
+      properties:
+        cardId:
+          type: string
+          minLength: 1
+          maxLength: 50
+        gateId:
+          type: string
+          minLength: 1
+          maxLength: 50
+        timestamp:
+          type: string
+          format: date-time
+        idempotencyKey:
+          type: string
+          description: Dùng để tránh xử lý trùng lặp
+        locationId:
+          type: string
+      additionalProperties: false
+
+    AccessCheckResponse:
+      type: object
+      required:
+        - decision
+        - reasonCode
+        - policyId
+        - evaluatedAt
+      properties:
+        decision:
+          type: string
+          enum: [ALLOW, DENY]
+        reasonCode:
+          type: string
+          description: Ma ly do chi tiet
+        policyId:
+          type: string
+        evaluatedAt:
+          type: string
+          format: date-time
+        expiresAt:
+          type: [string, "null"]
+          format: date-time
+          description: Thoi gian cache decision, null neu khong cache
+        traceId:
+          type: string
+      additionalProperties: false
+
+    Policy:
+      type: object
+      required:
+        - policyId
+        - name
+        - effect
+        - priority
+      properties:
+        policyId:
+          type: string
+        name:
+          type: string
+        effect:
+          type: string
+          enum: [ALLOW, DENY]
+        priority:
+          type: integer
+          minimum: 1
+          maximum: 100
+        description:
+          type: string
+        timeRange:
+          type: object
+          properties:
+            start:
+              type: string
+              format: time
+            end:
+              type: string
+              format: time
+          additionalProperties: false
+      additionalProperties: false
+
+    DecisionHistory:
+      type: object
+      required:
+        - decisionId
+        - policyId
+        - subjectId
+        - decision
+        - timestamp
+      properties:
+        decisionId:
+          type: string
+        policyId:
+          type: string
+        subjectId:
+          type: string
+        decision:
+          type: string
+          enum: [ALLOW, DENY]
+        timestamp:
+          type: string
+          format: date-time
+        gateId:
+          type: string
+        requestPayload:
+          type: object
+          additionalProperties: true
+      additionalProperties: false
+
+    Problem:
+      type: object
+      required:
+        - type
+        - title
+        - status
+        - detail
+      properties:
+        type:
+          type: string
+          format: uri
+        title:
+          type: string
+        status:
+          type: integer
+          minimum: 400
+          maximum: 599
+        detail:
+          type: string
+        instance:
+          type: string
+          format: uri
+      additionalProperties: false
+
+  responses:
+    BadRequest:
+      description: Du lieu khong hop le
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    Unauthorized:
+      description: Thieu token hoac token khong hop le
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    Forbidden:
+      description: Token hop le nhung khong co quyen
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    NotFound:
+      description: Khong tim thay resource
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    UnprocessableContent:
+      description: Du lieu dung format nhung vi pham rule nghiep vu
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    InternalError:
+      description: Loi server noi bo
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+
+security:
+  - bearerAuth: []

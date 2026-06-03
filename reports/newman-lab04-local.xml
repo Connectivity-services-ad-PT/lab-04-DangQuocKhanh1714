@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="Core Business API Tests - Lab04" tests="12" time="0.147">
+  <testsuite name="01_Functional / Health Check" id="769fbb22-12b9-44ed-a154-0ffb4b05ddb1" timestamp="2026-06-03T04:46:38.256Z" tests="3" failures="0" errors="0" time="0.064">
+    <testcase name="Status code is 200" time="0.064" classname="01FunctionalHealthCheck"/>
+    <testcase name="Response has status field" time="0.064" classname="01FunctionalHealthCheck"/>
+    <testcase name="Status is healthy" time="0.064" classname="01FunctionalHealthCheck"/>
+  </testsuite>
+  <testsuite name="01_Functional / Check Access - Valid Card (ALLOW)" id="7d67f1fc-42e3-4afa-8ca4-bdfa442bb0ae" timestamp="2026-06-03T04:46:38.256Z" tests="3" failures="0" errors="0" time="0.023">
+    <testcase name="Status code is 200" time="0.023" classname="01FunctionalCheckAccessValidCardAllow"/>
+    <testcase name="Decision is ALLOW" time="0.023" classname="01FunctionalCheckAccessValidCardAllow"/>
+    <testcase name="Response has policyId" time="0.023" classname="01FunctionalCheckAccessValidCardAllow"/>
+  </testsuite>
+  <testsuite name="01_Functional / Get Policy By ID" id="e9b0a2cb-739e-4243-bdba-bfd53a0170e3" timestamp="2026-06-03T04:46:38.256Z" tests="2" failures="0" errors="0" time="0.006">
+    <testcase name="Status code is 200" time="0.006" classname="01FunctionalGetPolicyById"/>
+    <testcase name="Response has policyId" time="0.006" classname="01FunctionalGetPolicyById"/>
+  </testsuite>
+  <testsuite name="01_Functional / Get Decision By ID" id="43cb7712-ccc7-4089-86db-01ba1a5cd7e0" timestamp="2026-06-03T04:46:38.256Z" tests="2" failures="0" errors="0" time="0.016">
+    <testcase name="Status code is 200" time="0.016" classname="01FunctionalGetDecisionById"/>
+    <testcase name="Response has decisionId" time="0.016" classname="01FunctionalGetDecisionById"/>
+  </testsuite>
+  <testsuite name="02_Auth / Missing Token - Should return 401" id="91565fe0-16b0-44ee-9c49-e1c4695dd098" timestamp="2026-06-03T04:46:38.256Z" tests="1" failures="1" errors="0" time="0.004">
+    <testcase name="Status code is 401 or 403" time="0.004" classname="02AuthMissingTokenShouldReturn401">
+      <failure type="AssertionFailure" message="expected [ 401, 403 ] to include 200">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: f041fc86-a041-406c-a9cd-0287d2353928.]]>
+        <![CDATA[Collection name: Core Business API Tests - Lab04.]]>
+        <![CDATA[Request name: 02_Auth / Missing Token - Should return 401.]]>
+        <![CDATA[Test description: Status code is 401 or 403.]]>
+        <![CDATA[Error message: expected [ 401, 403 ] to include 200.]]>
+        <![CDATA[Stacktrace: AssertionError: expected [ 401, 403 ] to include 200
+   at Object.eval sandbox-script.js:1:5).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="02_Auth / Invalid Token - Should return 401" id="684dfdac-4126-409a-83b9-f813074ecd2c" timestamp="2026-06-03T04:46:38.256Z" tests="1" failures="1" errors="0" time="0.003">
+    <testcase name="Status code is 401 or 403" time="0.003" classname="02AuthInvalidTokenShouldReturn401">
+      <failure type="AssertionFailure" message="expected [ 401, 403 ] to include 200">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: f041fc86-a041-406c-a9cd-0287d2353928.]]>
+        <![CDATA[Collection name: Core Business API Tests - Lab04.]]>
+        <![CDATA[Request name: 02_Auth / Invalid Token - Should return 401.]]>
+        <![CDATA[Test description: Status code is 401 or 403.]]>
+        <![CDATA[Error message: expected [ 401, 403 ] to include 200.]]>
+        <![CDATA[Stacktrace: AssertionError: expected [ 401, 403 ] to include 200
+   at Object.eval sandbox-script.js:1:6).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="03_Negative / Missing cardId - Should return 422" id="4be6758f-ee26-4658-9ff9-fcf84bb4fd7a" timestamp="2026-06-03T04:46:38.256Z" tests="2" failures="0" errors="0" time="0.008">
+    <testcase name="Status code is 422" time="0.008" classname="03NegativeMissingCardIdShouldReturn422"/>
+    <testcase name="Response has ProblemDetails format" time="0.008" classname="03NegativeMissingCardIdShouldReturn422"/>
+  </testsuite>
+  <testsuite name="03_Negative / Invalid cardId format - Should return 422" id="64cf5733-e5da-43a8-8a2d-7d3e266cb4d7" timestamp="2026-06-03T04:46:38.256Z" tests="1" failures="0" errors="0" time="0.006">
+    <testcase name="Status code is 422" time="0.006" classname="03NegativeInvalidCardIdFormatShouldReturn422"/>
+  </testsuite>
+  <testsuite name="03_Negative / Policy Not Found - Should return 404" id="6df3571b-4a91-4798-860b-9b2e65bf408f" timestamp="2026-06-03T04:46:38.256Z" tests="1" failures="0" errors="0" time="0.005">
+    <testcase name="Status code is 404" time="0.005" classname="03NegativePolicyNotFoundShouldReturn404"/>
+  </testsuite>
+  <testsuite name="04_Boundary_Reliability / Long cardId - Test boundary (51 chars should fail)" id="3c31ea0c-706e-4e55-91ef-4397adc498be" timestamp="2026-06-03T04:46:38.256Z" tests="1" failures="0" errors="0" time="0.003">
+    <testcase name="Status code is 422 for boundary violation" time="0.003" classname="04BoundaryReliabilityLongCardIdTestBoundary51CharsShouldFail"/>
+  </testsuite>
+  <testsuite name="05_Consumer_side_Smoke / Call AI Vision Mock - Smoke Test" id="9d77665a-6659-4a00-842f-737c8c2620ed" timestamp="2026-06-03T04:46:38.256Z" tests="0" failures="0" errors="1" time="0.000">
+    <system-err><![CDATA[Iteration: 0
+RequestError: Error: connect ECONNREFUSED 127.0.0.1:4011
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1705:16)
+
+---
+]]></system-err>
+  </testsuite>
+  <testsuite name="06_Local_only_NonFunctional / Response Time Under 500ms - Health Check" id="30ede132-a5fc-4345-9462-1ef2524afee5" timestamp="2026-06-03T04:46:38.256Z" tests="1" failures="0" errors="0" time="0.009">
+    <testcase name="Response time is below 500ms" time="0.009" classname="06LocalOnlyNonFunctionalResponseTimeUnder500MsHealthCheck"/>
+  </testsuite>
+</testsuites>

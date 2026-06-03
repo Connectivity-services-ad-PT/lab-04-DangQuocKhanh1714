@@ -1,0 +1,28 @@
+{
+  "name": "core-business-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Core Business API for Smart Campus - FIT4110 Lab 04",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "mock:core": "prism mock contracts/core-business.openapi.yaml -p 4010 --host 0.0.0.0",
+    "mock:vision": "prism mock contracts/ai-vision.openapi.yaml -p 4011 --host 0.0.0.0",
+    "lint:contracts": "spectral lint contracts/core-business.openapi.yaml --fail-severity error",
+    "test:mock": "newman run postman/collections/FIT4110_lab04_core_docker.postman_collection.json -e postman/environments/FIT4110_lab04_mock.postman_environment.json --reporters cli,junit,htmlextra --reporter-junit-export reports/newman-lab04-mock.xml --reporter-htmlextra-export reports/newman-lab04-mock.html",
+    "test:local": "newman run postman/collections/FIT4110_lab04_core_docker.postman_collection.json -e postman/environments/FIT4110_lab04_local.postman_environment.json --reporters cli,junit,htmlextra --reporter-junit-export reports/newman-lab04-local.xml --reporter-htmlextra-export reports/newman-lab04-local.html",
+    "test:ci": "npm run lint:contracts && npm run test:mock"
+  },
+  "dependencies": {
+    "express": "^4.22.2"
+  },
+  "devDependencies": {
+    "@stoplight/prism-cli": "^5.14.2",
+    "@stoplight/spectral-cli": "^6.16.0",
+    "newman": "^6.2.1",
+    "newman-reporter-htmlextra": "^1.23.1",
+    "nodemon": "^3.0.0",
+    "wait-on": "^7.2.0"
+  }
+}
